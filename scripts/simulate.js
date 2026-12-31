@@ -4,7 +4,7 @@ import { createGateway } from '../src/gateway.js';
 
 const slowOnce = new Set();
 const gateway = createGateway({
-  isSlow: (orderId) => Number(orderId.split('-')[1]) % 23 === 0 && !slowOnce.has(orderId) && Boolean(slowOnce.add(orderId)),
+  isLate: (orderId) => Number(orderId.split('-')[1]) % 23 === 0 && !slowOnce.has(orderId) && Boolean(slowOnce.add(orderId)),
 });
 const checkout = createCheckout({ gateway });
 
