@@ -1,5 +1,5 @@
 // A stand-in for a payment provider. Like a real one, it charges once per idempotency key.
-export function createGateway({ isSlow = () => false } = {}) {
+export function createGateway({ isLate = () => false } = {}) {
   const receipts = new Map();
   const charges = [];
   return {
@@ -10,7 +10,7 @@ export function createGateway({ isSlow = () => false } = {}) {
         receipts.set(idempotencyKey, { orderId, amount, number: charges.length });
       }
       await new Promise((resolve) => setImmediate(resolve));
-      if (isSlow(orderId)) {
+      if (isLate(orderId)) {
         throw Object.assign(new Error('the payment provider did not answer in time'), { code: 'TIMEOUT' });
       }
       return receipts.get(idempotencyKey);

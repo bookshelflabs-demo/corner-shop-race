@@ -20,14 +20,14 @@ test('a double click is charged once', async () => {
 
 test('a slow payment that is retried is charged once', async () => {
   let isFirstAnswer = true;
-  const gateway = createGateway({ isSlow: () => isFirstAnswer && !(isFirstAnswer = false) });
+  const gateway = createGateway({ isLate: () => isFirstAnswer && !(isFirstAnswer = false) });
   await createCheckout({ gateway }).pay(order);
   assert.equal(gateway.charges.length, 1);
 });
 
 test('a payment that failed can be tried again', async () => {
   let isSlow = true;
-  const gateway = createGateway({ isSlow: () => isSlow });
+  const gateway = createGateway({ isLate: () => isSlow });
   const checkout = createCheckout({ gateway });
   await assert.rejects(checkout.pay(order));
   isSlow = false;
